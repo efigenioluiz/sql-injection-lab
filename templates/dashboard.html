@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Bem-vindo, {{ user }}!</h2>
+<p class="mb-6 text-gray-600">Estatísticas simuladas do sistema</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <!-- Card 1 -->
+  <div class="bg-white p-6 rounded-2xl shadow">
+    <h3 class="text-lg font-semibold mb-2">Acessos por Dia</h3>
+    <canvas id="chart1"></canvas>
+  </div>
+  <!-- Card 2 -->
+  <div class="bg-white p-6 rounded-2xl shadow">
+    <h3 class="text-lg font-semibold mb-2">Usuários por Perfil</h3>
+    <canvas id="chart2"></canvas>
+  </div>
+</div>
+
+<p class="mt-6 text-sm text-gray-500">
+  <b>Query executada:</b> {{ query }}
+</p>
+
+<script>
+const ctx1 = document.getElementById('chart1');
+new Chart(ctx1, {
+  type: 'line',
+  data: {
+    labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'],
+    datasets: [{
+      label: 'Acessos',
+      data: [12, 19, 3, 5, 8],
+      borderColor: 'rgb(59, 130, 246)',
+      backgroundColor: 'rgba(59, 130, 246, 0.5)'
+    }]
+  }
+});
+
+const ctx2 = document.getElementById('chart2');
+new Chart(ctx2, {
+  type: 'doughnut',
+  data: {
+    labels: ['Admin', 'Aluno', 'Professor'],
+    datasets: [{
+      label: 'Perfis',
+      data: [1, 15, 4],
+      backgroundColor: ['#3B82F6', '#10B981', '#F59E0B']
+    }]
+  }
+});
+</script>
+{% endblock %}
